@@ -66,6 +66,7 @@ apps/flux/src/
   narrate.ts         canvas screen-reader label (and nothing else)
   colors.ts          graph palette — single source of truth for canvas + dots
   format.ts          number → display text
+  analytics.ts       GA4 pageviews + once-per-visit milestones; never the scene
   persist.ts         versioned URL hash (#f1=…), localStorage, starter scene
   components/
     FieldCanvas.tsx  arrows, curves, points, handles, pan/zoom, keyboard
@@ -160,6 +161,10 @@ Checked in-browser, not just typechecked:
 - `(−y, x)/(x²+y²)` still marks the origin with one circle and no smear.
 - 300 synthetic wheel events: 16 `replaceState` calls, no throw, still mounted.
 - 125 engine tests pass; Warp and landing build unaffected.
+
+- Built app run at its real address with GA's hits intercepted: one `page_view`
+  per visit however many edits rewrite the hash, `utm_*` kept, no scene in any
+  hit, and `shared_link_opened` fires for a new link but not for a reload.
 
 ## Open items
 

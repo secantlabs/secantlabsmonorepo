@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Render social-card.svg to public/social-card.png at exactly 1200x630.
+# Render social-card.svg to public/social-card.png at exactly 1200x630, in the
+# app directory given as an argument (this one by default).
 #
 # Headless Chrome is the renderer because it is already on every machine that
 # develops this site, and because it is the same engine the card will be viewed
@@ -10,7 +11,7 @@
 # is validated first, and the output is checked afterwards.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+cd "${1:-$(dirname "$0")/..}"
 SRC="social-card.svg"
 OUT="public/social-card.png"
 

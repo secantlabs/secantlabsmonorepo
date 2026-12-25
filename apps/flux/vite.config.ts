@@ -10,7 +10,7 @@ import react from "@vitejs/plugin-react";
 // apps/warp and apps/lessons are not. The hazard the monorepo README describes is
 // a second CNAME reaching the gh-pages root and stealing the custom domain:
 // apps/warp/public/CNAME asks for warp.us.com. Flux's public/ holds a favicon and
-// nothing else — no CNAME, no root-level file — so the root `build` script
+// a preview image — no CNAME, no root-level file — so the root `build` script
 // assembles apps/flux/dist into apps/landing/dist/flux and the domain is
 // untouched. deploy.yml still publishes apps/landing/dist alone.
 export default defineConfig({

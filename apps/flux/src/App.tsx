@@ -15,6 +15,7 @@ import FieldCanvas, {
 import RowList from "./components/RowList";
 import SidebarHeader from "./components/SidebarHeader";
 import Tour, { type TourContext } from "./components/Tour";
+import { milestone } from "./analytics";
 import { collectHandles, moveHandle, nudgeRow, type Handle } from "./handles";
 import { useRowHistory } from "./history";
 import { describeScene } from "./narrate";
@@ -85,12 +86,18 @@ export default function App() {
     return () => window.removeEventListener("pagehide", flush);
   }, []);
 
+  useEffect(() => {
+    if (initial.fromLink) milestone("shared_link_opened");
+  }, []);
+
   const restoreRows = useCallback((rows: Row[]) => {
     setDoc((d) => ({ ...d, rows, selected: null }));
   }, []);
   const history = useRowHistory(doc.rows, restoreRows);
 
   const onChange = useCallback((id: RowId, patch: Partial<Row>) => {
+    const kind = docRef.current.rows.find((r) => r.id === id)?.kind;
+    if (kind === "field" && "cells" in patch) milestone("first_field_entered");
     setDoc((d) => ({
       ...d,
       rows: d.rows.map((r) => (r.id === id ? ({ ...r, ...patch } as Row) : r)),
@@ -102,6 +109,7 @@ export default function App() {
   }, []);
 
   const onAdd = useCallback((kind: RowKind) => {
+    if (kind === "curve") milestone("first_curve_added");
     setDoc((d) => {
       const make: Record<RowKind, (rows: Row[]) => Row> = {
         field: newField,
@@ -128,6 +136,7 @@ export default function App() {
    */
   const patchHandleRow = useCallback(
     (rowId: RowId, make: (row: Row) => Partial<Row> | null) => {
+      milestone("first_point_moved");
       setDoc((d) => {
         const row = d.rows.find((r) => r.id === rowId);
         if (!row) return d;
@@ -241,6 +250,7 @@ export default function App() {
   }, [canvasFields, canvasPoints, canvasCurves, resolved.scope, doc.view]);
 
   const share = async () => {
+    milestone("share_copied");
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
@@ -271,6 +281,7 @@ export default function App() {
    * existing scene is left exactly as it is.
    */
   const openTour = useCallback(() => {
+    milestone("tutorial_opened");
     setDoc((d) => (d.rows.length === 0 ? { ...d, rows: starterDoc().rows } : d));
     setTourOpen(true);
   }, []);

@@ -223,32 +223,54 @@ export function markTourSeen(): void {
   }
 }
 
+/**
+ * Every save writes the same blob to the address bar and to localStorage, so a
+ * hash that matches what is stored is this browser's own scene, reloaded.
+ */
+function isStored(enc: string): boolean {
+  try {
+    return localStorage.getItem(LS_KEY) === enc;
+  } catch {
+    return false;
+  }
+}
+
 /** Initial state: URL hash first, then localStorage, then the starter scene. */
 export function loadInitialState(): {
   doc: Doc;
   staleLink: boolean;
   showTour: boolean;
+  /** True for someone else's scene, false for a reload of your own. */
+  fromLink: boolean;
 } {
   const seen = tourAlreadySeen();
   const v = hashVersion(window.location.hash);
   if (v !== null) {
     if (v === FORMAT_VERSION) {
-      const fromHash = decodeState(window.location.hash.slice(HASH_PREFIX.length));
+      const enc = window.location.hash.slice(HASH_PREFIX.length);
+      const fromHash = decodeState(enc);
       // Someone opened a shared scene: show them *that*, not the tour.
-      if (fromHash) return { doc: fromHash, staleLink: false, showTour: false };
+      if (fromHash)
+        return {
+          doc: fromHash,
+          staleLink: false,
+          showTour: false,
+          fromLink: !isStored(enc),
+        };
     }
-    return { doc: starterDoc(), staleLink: true, showTour: false };
+    return { doc: starterDoc(), staleLink: true, showTour: false, fromLink: true };
   }
   try {
     const stored = localStorage.getItem(LS_KEY);
     if (stored) {
       const fromStore = decodeState(stored);
-      if (fromStore) return { doc: fromStore, staleLink: false, showTour: false };
+      if (fromStore)
+        return { doc: fromStore, staleLink: false, showTour: false, fromLink: false };
     }
   } catch {
     // storage unavailable (private mode etc.)
   }
-  return { doc: starterDoc(), staleLink: false, showTour: !seen };
+  return { doc: starterDoc(), staleLink: false, showTour: !seen, fromLink: false };
 }
 
 /**

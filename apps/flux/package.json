@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "card": "node scripts/social-card.mjs > social-card.svg && bash ../landing/scripts/render-card.sh ."
   },
   "dependencies": {
     "react": "^18.3.1",
