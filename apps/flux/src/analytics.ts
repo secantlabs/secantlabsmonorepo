@@ -11,7 +11,7 @@
  * is set here without one. Milestones carry no expressions either.
  */
 
-const GA_MEASUREMENT_ID = "G-KSXRQBEMD9";
+const GA_MEASUREMENT_ID = "G-VF903BH0WX";
 
 export type Milestone =
   | "first_field_entered"
