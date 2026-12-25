@@ -413,6 +413,9 @@ canvas:focus-visible {
 }
 .foot-hint { margin: 0; font-size: 11px; line-height: 1.6; color: var(--ink-faint); }
 .foot-keys { margin-top: 2px; }
+.family { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 5px; font-size: 12px; }
+.family a { color: var(--ink-soft); font-weight: 600; text-decoration: none; }
+.family a:hover { text-decoration: underline; }
 
 code {
   font-family: var(--mono);

@@ -45,9 +45,50 @@
          `base`, so they land at /flux/favicon.* in the build. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!-- What a crawler or a visitor without JavaScript sees, and what a slow
+         connection reads while the app loads. React replaces it on mount. The
+         delay keeps a normal load from flashing it; embeds never show it.
+         Keep it true to what the app does. -->
+    <style>
+      .intro { max-width: 620px; margin: 0 auto; padding: 48px 24px; line-height: 1.6;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c2230;
+        animation: intro-in 0.3s 0.8s both; }
+      .intro h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.2; }
+      .intro p, .intro li { color: #5a6474; }
+      .intro a { color: #2b3f8f; font-weight: 600; }
+      .embedded .intro { display: none; }
+      @keyframes intro-in { from { opacity: 0; } }
+    </style>
+    <script>
+      if (window.self !== window.top) document.documentElement.classList.add("embedded");
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="intro">
+        <h1>Flux: a vector field plotter</h1>
+        <p>
+          Type two components and see the 2D vector field they make, including
+          inverse-square, rotational and singular fields. Free, with no account and
+          nothing to install.
+        </p>
+        <ul>
+          <li>Plot fields built from powers, trig, exponentials, logs and roots.</li>
+          <li>See divergence and curl update as you type.</li>
+          <li>Drag a point through the field and read its value there.</li>
+          <li>Trace a parameterized curve r(t) over the field.</li>
+          <li>Drive any expression with sliders.</li>
+          <li>Share any scene by copying its link.</li>
+        </ul>
+        <noscript><p><strong>Flux needs JavaScript to run.</strong></p></noscript>
+        <p>
+          For matrices and linear transformations, try
+          <a href="https://warp.us.com/">Warp</a> or its
+          <a href="https://toringastich.github.io/warp-lessons/">interactive lessons</a>.
+          All from <a href="https://secantlabs.org/">Secant Labs</a>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

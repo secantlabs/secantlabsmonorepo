@@ -46,6 +46,9 @@ import {
 
 const initial = loadInitialState();
 
+/** Inside someone else's page, the links to our other tools stay out of the way. */
+const EMBEDDED = window.self !== window.top;
+
 /** Long enough that a pan or zoom gesture writes once, short enough to feel instant. */
 const SAVE_DEBOUNCE_MS = 350;
 
@@ -340,6 +343,16 @@ export default function App() {
               >
                 Clear all
               </button>
+            )}
+            {!EMBEDDED && (
+              <nav className="family" aria-label="More from Secant Labs">
+                <a href="https://warp.us.com/" target="_blank" rel="noopener">
+                  Warp: matrices
+                </a>
+                <a href="https://secantlabs.org/" target="_blank" rel="noopener">
+                  Secant Labs
+                </a>
+              </nav>
             )}
           </div>
         </aside>
