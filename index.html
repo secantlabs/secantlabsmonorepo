@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secant Labs — interactive tools for seeing the math</title>
+    <meta
+      name="description"
+      content="Secant Labs makes Warp and other free, interactive tools for seeing the mathematics where intuition goes missing. Type an object, watch it act on space — in your browser, no installs."
+    />
+    <link rel="canonical" href="https://secantlabs.org/" />
+    <!-- Real favicon, three forms because browsers disagree. The SVG is drawn by
+         anything modern; the .ico carries 16/32/48 rasters for older browsers and
+         Windows shortcuts; the touch icon is opaque because iOS renders
+         transparency as black. All generated from brand/make-logo.py -- run
+         `npm run brand -w apps/landing` after changing the mark. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <!-- Google's search-result favicon wants a square comfortably above 48px and
+         a URL that stays put. It also cannot use a data: URI, which is what used
+         to be here -- that is why searches showed the generic globe. -->
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Secant Labs" />
+    <meta property="og:url" content="https://secantlabs.org/" />
+    <meta
+      property="og:title"
+      content="Secant Labs — interactive tools for seeing the math"
+    />
+    <meta
+      property="og:description"
+      content="Free, interactive tools for the mathematics where intuition goes missing. Type an object, watch it act on space."
+    />
+    <!-- Absolute URL required: scrapers do not resolve relative paths. Source
+         for this image is apps/landing/social-card.svg; regenerate with
+         `npm run card -w apps/landing`. -->
+    <meta property="og:image" content="https://secantlabs.org/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Secant Labs — See what the math does. A matrix carrying the basis vectors, with the parallelogram they span labelled det = 3."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://secantlabs.org/social-card.png"
+    />
+    <meta
+      name="twitter:title"
+      content="Secant Labs — interactive tools for seeing the math"
+    />
+    <meta
+      name="twitter:description"
+      content="Free, interactive tools for the mathematics where intuition goes missing. Type an object, watch it act on space."
+    />
+
+    <!-- Google Analytics (GA4). Skipped when embedded in an iframe, so Warp
+         scenes embedded in lessons don't inflate pageviews; skipped on
+         localhost so dev work never pollutes the numbers. -->
+    <script>
+      if (window.self === window.top && location.hostname !== "localhost") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-VF903BH0WX";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-VF903BH0WX");
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index--jqcnxGU.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/styles-B-XW5tFJ.js">
+    <link rel="stylesheet" crossorigin href="/assets/styles-BWA9fLar.css">
+  </head>
+  <body>
+    <div id="root"><div class="page"><nav class="nav"><a class="brand" href="/"><img class="brand-mark" src="/logo.svg" alt="" width="24" height="24"/><span class="brand-name">Secant Labs</span></a><div class="nav-links"><a href="#tools">Tools</a><a href="/teachers/">For teachers</a><a href="#about">About</a><a href="https://github.com/secantlabs/secantlabsmonorepo">GitHub</a></div></nav><header class="hero"><svg class="hero-grid" aria-hidden="true"><g transform="skewX(-18)"><line x1="-600" y1="-40" x2="-600" y2="400"></line><line x1="-540" y1="-40" x2="-540" y2="400"></line><line x1="-480" y1="-40" x2="-480" y2="400"></line><line x1="-420" y1="-40" x2="-420" y2="400"></line><line x1="-360" y1="-40" x2="-360" y2="400"></line><line x1="-300" y1="-40" x2="-300" y2="400"></line><line x1="-240" y1="-40" x2="-240" y2="400"></line><line x1="-180" y1="-40" x2="-180" y2="400"></line><line x1="-120" y1="-40" x2="-120" y2="400"></line><line x1="-60" y1="-40" x2="-60" y2="400"></line><line x1="0" y1="-40" x2="0" y2="400"></line><line x1="60" y1="-40" x2="60" y2="400"></line><line x1="120" y1="-40" x2="120" y2="400"></line><line x1="180" y1="-40" x2="180" y2="400"></line><line x1="240" y1="-40" x2="240" y2="400"></line><line x1="300" y1="-40" x2="300" y2="400"></line><line x1="360" y1="-40" x2="360" y2="400"></line><line x1="420" y1="-40" x2="420" y2="400"></line><line x1="480" y1="-40" x2="480" y2="400"></line><line x1="540" y1="-40" x2="540" y2="400"></line><line x1="600" y1="-40" x2="600" y2="400"></line><line x1="660" y1="-40" x2="660" y2="400"></line><line x1="720" y1="-40" x2="720" y2="400"></line><line x1="780" y1="-40" x2="780" y2="400"></line><line x1="840" y1="-40" x2="840" y2="400"></line><line x1="900" y1="-40" x2="900" y2="400"></line><line x1="960" y1="-40" x2="960" y2="400"></line><line x1="1020" y1="-40" x2="1020" y2="400"></line><line x1="1080" y1="-40" x2="1080" y2="400"></line><line x1="1140" y1="-40" x2="1140" y2="400"></line><line x1="1200" y1="-40" x2="1200" y2="400"></line><line x1="1260" y1="-40" x2="1260" y2="400"></line><line x1="1320" y1="-40" x2="1320" y2="400"></line><line x1="1380" y1="-40" x2="1380" y2="400"></line><line x1="1440" y1="-40" x2="1440" y2="400"></line><line x1="1500" y1="-40" x2="1500" y2="400"></line><line x1="1560" y1="-40" x2="1560" y2="400"></line><line x1="-600" y1="0" x2="2200" y2="0"></line><line x1="-600" y1="60" x2="2200" y2="60"></line><line x1="-600" y1="120" x2="2200" y2="120"></line><line x1="-600" y1="180" x2="2200" y2="180"></line><line x1="-600" y1="240" x2="2200" y2="240"></line><line x1="-600" y1="300" x2="2200" y2="300"></line><line x1="-600" y1="360" x2="2200" y2="360"></line><line x1="-600" y1="420" x2="2200" y2="420"></line><line x1="-600" y1="480" x2="2200" y2="480"></line></g></svg><div class="hero-inner"><p class="hero-eyebrow">Secant Labs</p><h1>See what the math does.</h1><p class="hero-sub">We make Warp and other interactive tools for seeing the mathematics where intuition goes missing. Type a mathematical object — a matrix, a function, a field — and watch it act on space. Free, in your browser, nothing to set up.</p><div class="hero-actions"><a class="btn btn-primary" href="https://warp.us.com">Open Warp</a><a class="btn btn-ghost" href="#tools">See all tools</a></div></div></header><main><section class="section" id="tools"><div class="section-head"><h2>Our tools</h2><p>One sandbox per course, all built on the same engine. Two are live today; the rest are on the way.</p><p>Teaching linear algebra?<!-- --> <a href="/teachers/">Ten scenes are ready for your class</a>.</p></div><div class="cards"><a class="card card-link" href="https://warp.us.com"><div class="card-top"><span class="card-subject">Linear algebra</span><span class="card-status live">Live</span></div><h3 class="card-name">Warp</h3><p class="card-desc">Type a matrix and watch it warp space — basis vectors, determinants as areas and volumes, eigenvectors riding the transformation, compositions animating factor by factor. In 2D and 3D.</p><span class="card-cta">Open →</span></a><a class="card card-link" href="https://toringastich.github.io/warp-lessons/"><div class="card-top"><span class="card-subject">Guided walkthroughs</span><span class="card-status building">In progress</span></div><h3 class="card-name">Warp Lessons</h3><p class="card-desc">Click-through, fully interactive lessons built on Warp — starting with eigenvectors. Read a little, watch the space move, then try it yourself in the sandbox. Summer of Math Exposition 2026 entry.</p><span class="card-cta">Open →</span></a><a class="card card-link" href="/flux/"><div class="card-top"><span class="card-subject">Vector calculus</span><span class="card-status live">Live</span></div><h3 class="card-name">Flux</h3><p class="card-desc">Type two components and the plane fills with arrows — including the inverse-square, rotational and singular fields that defeat a naive plotter, with singularities marked rather than smeared. Drag a point through the field, trace a parameterized curve, and watch divergence and curl update as you type.</p><span class="card-cta">Open →</span></a><div class="card"><div class="card-top"><span class="card-subject">Future tool</span><span class="card-status planned">Planned</span></div><h3 class="card-name">Complex analysis</h3><p class="card-desc">See holomorphic functions warp the complex plane: conformal maps that keep angles honest, Möbius transformations, domain coloring, and the derivative as a local rotate-and-stretch.</p></div></div></section><section class="section section-about" id="about"><div class="section-head"><h2>Why we build these</h2><p>A lot of mathematics is hard only because it is invisible. A matrix is a table of numbers until you watch it move the plane — and then it is obvious, and it stays obvious. <!-- -->Secant Labs<!-- --> exists to build that moment for the courses that need it most, and to give it away.</p><p>A secant line is the rough guess that becomes the tangent in the limit: start with something you can actually see, then refine. That&#x27;s the name, and it&#x27;s the method.</p></div><ul class="principles"><li><h3>Free, and staying that way</h3><p>Every tool is free to use — no account, no paywall, no lesson you have to unlock. Students are who these are for.</p></li><li><h3>Nothing to install</h3><p>Everything runs client-side in the browser. No backend holds your work, and a scene is just a URL, so sharing one is sending a link.</p></li><li><h3>Built for intuition, not answers</h3><p>These aren&#x27;t solvers. They show you the object acting on space, so the theorem arrives as something you watched happen rather than something you took on faith.</p></li></ul></section></main><footer class="footer"><span>Secant Labs<!-- --> · built by Torin Gastich · inspired by the belief that mathematics must be visualized</span><a href="https://github.com/secantlabs/secantlabsmonorepo">GitHub</a></footer></div></div>
+  </body>
+</html>
