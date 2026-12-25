@@ -1,0 +1,23 @@
+{
+  "baton": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "for d in . ..; do if [ -x $d/.baton/baton ]; then exec $d/.baton/baton hook antigravity start; fi; done",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in . ..; do if [ -x $d/.baton/baton ]; then exec $d/.baton/baton hook antigravity edit; fi; done",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

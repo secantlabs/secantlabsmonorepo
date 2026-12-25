@@ -1,0 +1,11 @@
+#!/bin/sh
+# Finds Node, then runs baton.mjs. Apps launched from the Dock often get a bare
+# PATH, so a plain `node` would work in a terminal and silently fail in a hook.
+dir=$(cd "$(dirname "$0")" && pwd)
+for n in "$(command -v node 2>/dev/null)" "$HOME"/.local/node*/bin/node \
+         /opt/homebrew/bin/node /usr/local/bin/node \
+         "$HOME"/.volta/bin/node "$HOME"/.nvm/versions/node/*/bin/node; do
+  if [ -n "$n" ] && [ -x "$n" ]; then exec "$n" "$dir/baton.mjs" "$@"; fi
+done
+echo "baton: Node.js not found (18+ needed)" >&2
+exit 1
