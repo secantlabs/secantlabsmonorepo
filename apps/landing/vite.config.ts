@@ -16,5 +16,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: "/",
   plugins: [react()],
+  // One HTML file per page. A new page also goes in scripts/prerender.mjs.
+  build: { rollupOptions: { input: ["index.html", "teachers/index.html"] } },
   server: { port: 5174, strictPort: true },
 });

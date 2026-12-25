@@ -1,4 +1,4 @@
-// Runs after `vite build`. Renders the page to HTML inside the built #root, so
+// Runs after `vite build`. Renders each page to HTML inside its built #root, so
 // its text is in the file itself: link scrapers, AI crawlers and any search
 // engine that skips JavaScript would otherwise see an empty <div>.
 import { readFile, rm, writeFile } from "node:fs/promises";
@@ -8,23 +8,29 @@ import { renderToString } from "react-dom/server";
 import { build } from "vite";
 
 const OUT = resolve("node_modules/.prerender");
-const FILE = resolve("dist/index.html");
 const EMPTY_ROOT = '<div id="root"></div>';
+const PAGES = { main: "index.html", teachers: "teachers/index.html" };
 
 await build({
   logLevel: "error",
   build: {
-    ssr: "src/main.tsx",
+    ssr: true,
     outDir: OUT,
     copyPublicDir: false,
-    rollupOptions: { output: { entryFileNames: "page.mjs" } },
+    rollupOptions: {
+      input: Object.keys(PAGES).map((name) => `src/${name}.tsx`),
+      output: { entryFileNames: "[name].mjs" },
+    },
   },
 });
-const { page } = await import(pathToFileURL(resolve(OUT, "page.mjs")).href);
-const html = renderToString(page);
 
-const shell = await readFile(FILE, "utf8");
-if (!shell.includes(EMPTY_ROOT)) throw new Error("dist/index.html: no empty #root");
-await writeFile(FILE, shell.replace(EMPTY_ROOT, () => `<div id="root">${html}</div>`));
+for (const [name, path] of Object.entries(PAGES)) {
+  const { page } = await import(pathToFileURL(resolve(OUT, `${name}.mjs`)).href);
+  const html = renderToString(page);
+  const file = resolve("dist", path);
+  const shell = await readFile(file, "utf8");
+  if (!shell.includes(EMPTY_ROOT)) throw new Error(`dist/${path}: no empty #root`);
+  await writeFile(file, shell.replace(EMPTY_ROOT, () => `<div id="root">${html}</div>`));
+  console.log(`prerendered ${path} (${html.replace(/<[^>]+>/g, " ").split(/\s+/).length} words)`);
+}
 await rm(OUT, { recursive: true, force: true });
-console.log(`prerendered / (${html.replace(/<[^>]+>/g, " ").split(/\s+/).length} words)`);

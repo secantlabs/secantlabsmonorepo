@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warp for teachers: free linear algebra visuals for your class</title>
+    <meta
+      name="description"
+      content="Ten ready-made linear algebra scenes to project, assign or embed. Free for any class, with no accounts and nothing to install."
+    />
+    <link rel="canonical" href="https://secantlabs.org/teachers/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Secant Labs" />
+    <meta property="og:url" content="https://secantlabs.org/teachers/" />
+    <meta
+      property="og:title"
+      content="Warp for teachers: free linear algebra visuals for your class"
+    />
+    <meta
+      property="og:description"
+      content="Ten ready-made linear algebra scenes to project, assign or embed. Free for any class, with no accounts and nothing to install."
+    />
+    <meta property="og:image" content="https://secantlabs.org/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Secant Labs — See what the math does. A matrix carrying the basis vectors, with the parallelogram they span labelled det = 3."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://secantlabs.org/social-card.png"
+    />
+    <meta
+      name="twitter:title"
+      content="Warp for teachers: free linear algebra visuals for your class"
+    />
+    <meta
+      name="twitter:description"
+      content="Ten ready-made linear algebra scenes to project, assign or embed. Free for any class, with no accounts and nothing to install."
+    />
+
+    <!-- Google Analytics (GA4). Skipped when embedded in an iframe, so Warp
+         scenes embedded in lessons don't inflate pageviews; skipped on
+         localhost so dev work never pollutes the numbers. -->
+    <script>
+      if (window.self === window.top && location.hostname !== "localhost") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-VF903BH0WX";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", "G-VF903BH0WX");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/teachers.tsx"></script>
+  </body>
+</html>

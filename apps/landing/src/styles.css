@@ -186,6 +186,14 @@ body {
 .section-head p:last-child {
   margin-bottom: 0;
 }
+.section-head a {
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: none;
+}
+.section-head a:hover {
+  text-decoration: underline;
+}
 
 /* ---------- Cards ---------- */
 .cards {

@@ -124,6 +124,7 @@ export default function App() {
         </a>
         <div className="nav-links">
           <a href="#tools">Tools</a>
+          <a href="/teachers/">For teachers</a>
           <a href="#about">About</a>
           <a href={GITHUB_URL}>GitHub</a>
         </div>
@@ -158,6 +159,10 @@ export default function App() {
             <p>
               One sandbox per course, all built on the same engine. Two are live
               today; the rest are on the way.
+            </p>
+            <p>
+              Teaching linear algebra?{" "}
+              <a href="/teachers/">Ten scenes are ready for your class</a>.
             </p>
           </div>
           <div className="cards">
